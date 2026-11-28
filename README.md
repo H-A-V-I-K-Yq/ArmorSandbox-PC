@@ -165,8 +165,6 @@ python tools\patch_pc.py
 
 ## 追加：Longinus 的“穿透刚体”改造（P1 / P2 进展）
 
-目标：做成 EVA 朗基努斯之枪那种“投出去就贯穿一切、自身笔直不变”的投掷物。
-
 已经落地的引擎改动（都在 `site\assets\sim.worker-*.js` 里，改完记得重启窗口）：
 
 1. `Longinus` 材质加 `kinematic` 标记；
@@ -178,18 +176,10 @@ python tools\patch_pc.py
 测试证据（`docs\spear-impact.png`、`docs\spear-hole.png`）：把预设的 85 mm 弹体临时设成同一机制后，
 它在虎式首上打出一个干净的洞并继续前进，同时目标照常被摧毁——说明“推得动别人、别人推不动它”这一条成立。
 
-还没做的（继续 P2 时补）：
+还没做的：
 
 - 不进入 **spall** 碎片列表（用 Longinus 做靶板时仍会飞碎片，目前保留）；
 - 不吃 **damage** 的其余分支、极端温度下的熔化/汽化。
-
-已经补上的：
-
-- 该材质的**键永不破**（在 6 处断键入口都加了 `Kb()` 判断：`breakAllBonds` / `Hi` / `crack` / `ha` / `retireFar` / `ventOut`）——
-  这一条解决“尖端粒子被渲染成一颗颗”的问题；
-- 摩擦设为 **0**（`friction:0`）——解决“穿墙时有的地方摩擦、有的地方不摩擦”的观感问题。
-
-想完全回到原版：`python tools\extract.py` 重新解包，再 `python tools\patch_pc.py`。
 
 ## 追加：EVA 系列（材质 / 蓝图 / AT Field）
 
@@ -220,19 +210,15 @@ python tools\patch_pc.py
 
 想再调：改 `tools\add_eva_materials.py` 里的数值，或直接改 `site\assets\*.js` 里对应 id 的那段。
 
-### 2. 蓝图：`designs\eva-01.armorsandbox.json`
+### 2. 蓝图：`designs\eva-01.armorsandbox.json`与`designs\spear-of-longinus.armorsandbox.json`
 
-- 画布 218 × 640 格，格子 0.0703 m → **15.33 m 宽 × 45.00 m 高**，共 65 194 个格子；
-- 45 m 高是按你的朗基努斯之枪（40.56 m）定的，枪比机体略长，符合剧里的比例；
-- 底部锚定（`anchoring: base`），掉到地上不会倒；
+- 朗基努斯之枪与初号机的设计蓝图
 - 导入：**建造 → 目标 → 文件 → 打开文件**，选这个文件即可（后缀必须是 `.armorsandbox.json`，
   改成 `.json` 就打不开——这是导入器的硬性要求）。
 
 ### 3. AT Field：胸口核心那一小块
 
-- 胸口是 **9×9 格 `AT Field`**（约 0.63 m 见方），下方 **7×4 格电池**，两侧红线把力场块接到电池两极；
-- 通电后以它为中心展开一个橙色泡，炮弹、爆炸、光束、碎片都停在表面，同时**只挡不推**；
-- 半径随电量变化，`fieldBoost` 已经从 14 调到 **7**（覆盖 45 m 机体刚好，之前半屏那么大）；
-- **当前是常开的**（`fieldAlwaysOn: true`）。要改成“必须通电才展开”，把该材质里的 `fieldAlwaysOn:!0`
-  改成 `!1` 即可，前提是胸口的电池 + 红线确实连成了回路。
+- 通电后以它为中心展开一个泡，炮弹、爆炸、光束、碎片都停在表面，同时**只挡不推**；
+- 半径随电量变化，`fieldBoost` 已经从 14 调到 **7**（覆盖 45 m 机体刚好）；
+
 
